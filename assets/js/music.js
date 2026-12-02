@@ -1,6 +1,6 @@
 /*
   Background music.
-  - Plays song.mp3 if it exists next to index.html (config.js → music.file).
+  - Plays song.mp3 from the site root when set (config / DB → music.file).
   - Otherwise plays a soft, original piano piece synthesised live with Web Audio (no file needed).
   - Browsers only allow sound after the guest taps; it starts on the first real tap
     (touch *end*, click or key — touch *start* does not count) and keeps retrying until sound is running.

@@ -1,94 +1,88 @@
 # Nikah Invitation
 
-A static website: no build step, no framework, no dependencies. Open `index.html` locally, or deploy to Vercel.
+One Vercel site can serve many invitations. Guest details (names, dates, venues, maps, music) live in **Supabase**. Arabic verses / duas stay in the HTML.
+
+Share a link with a key:
+
+```
+https://faizan-wedd.vercel.app/?key=faizan-ayesha
+```
+
+A wrong or missing key shows an **Invitation not found** page. The WhatsApp / social thumbnail is generated per key at `/api/og?key=…`.
+
+## Supabase setup
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor**, paste and run [`supabase/schema.sql`](supabase/schema.sql). That creates the `invitations` table, enables public read RLS, and seeds `faizan-ayesha`.
+3. In **Project Settings → API**, copy the Project URL and the `anon` `public` key.
+
+## Vercel env
+
+In the Vercel project → **Settings → Environment Variables**:
+
+| Name | Value |
+| --- | --- |
+| `SUPABASE_URL` | `https://YOUR_PROJECT.supabase.co` |
+| `SUPABASE_ANON_KEY` | your anon public key |
+
+Redeploy after saving. Locally you can copy `.env.example` to `.env` for `vercel dev`.
+
+Install dependencies once: `npm install`.
 
 ## Deploying on Vercel
 
-1. Push this folder to GitHub (the `aj1824/wedding-invitation` repo).
-2. In Vercel, go to **Add New → Project** and import the repo.
-3. Keep the defaults: **Framework Preset: Other**, no build command, root directory `./`. Then click **Deploy**.
+1. Push this repo to GitHub.
+2. Import the project in Vercel (**Framework Preset: Other**).
+3. Add the two env vars above, then deploy.
 
-After that, every push to `main` redeploys automatically.
+`vercel.json` rewrites `/` to `/api/render`, which loads the invite by `?key=` and injects `window.INVITE_CONFIG` plus Open Graph tags.
 
-`vercel.json` already sets up:
-- clean URLs
-- a permanent redirect from the old `/envelope.html` link to `/`
-- long caching for the pictures
+## Changing invitation details
 
-`.vercelignore` keeps `tools/` and this README off the live site.
+Edit rows in the Supabase `invitations` table (Table Editor or SQL). Do **not** put live couple data only in `config.js` — that file is a **local fallback** when you open `invite.html` without the API.
 
-## Changing the details
+To add another wedding, insert a new row with a unique `key` (letters, numbers, hyphens), then share `/?key=that-key`.
 
-Edit **`config.js`**. It holds the names, parents, events, venues, map links, countdown time and music. Nothing else needs to change.
+### Events JSON
 
-## Venue locations
-
-Each event in `config.js` has `lat`, `lng` and an optional Google `placeId`. These drive the exact pin, the Directions button and the live map, which loads when a guest taps "View live map".
-
-To get coordinates, open the place in Google Maps, long-press or right-click the pin, and copy the two numbers shown, e.g. `18.47299, 73.89273`. If `lat`/`lng` are `null`, the map searches by venue name instead.
+`events` is a JSON array (Nikah first, Reception second). Each item can include `venue`, `address`, `lat`, `lng`, `placeId`, dates, times, and optional dress fields — same shape as the old `config.js`.
 
 ## Personal links for each guest
 
-Add `?to=` and the guest's name to the link, and the envelope will show "To, …" like the printed card:
+Combine key and guest name:
 
 ```
-https://your-site.vercel.app/?to=Khan%20Family
+https://faizan-wedd.vercel.app/?key=faizan-ayesha&to=Khan%20Family
 ```
 
-Use `%20` for spaces. WhatsApp usually handles plain spaces too.
+## Share thumbnail
+
+After deploy, test with the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/): paste `https://faizan-wedd.vercel.app/?key=faizan-ayesha` and click **Scrape Again**.
 
 ## Music
 
-- By default a soft built-in piece plays (`music.softSong` in `config.js`): an original, slow felt-piano and strings piece, mixed quietly and generated live in the browser. Its volume is `VOL` near the top of `assets/js/music.js`.
-- To use your own song, add `song.mp3` next to `index.html` and set `music.file: "song.mp3"` in `config.js`.
-- Browsers only allow sound after the first tap, so the music starts when the guest taps the wax seal.
+- `music_soft_song` (boolean) — built-in soft piano in the browser.
+- `music_file` — e.g. `song.mp3` in the project root.
+- `music_youtube` — optional “Our Song” link.
 
 ## Project structure
 
 ```
-index.html              page markup only
-config.js               ← all wedding details
-vercel.json             Vercel settings (redirect, caching)
-assets/
-  css/
-    base.css            colours, layout, pausing off-screen animations, lite mode
-    components.css      buttons, countdown, flip card, event cards, venue maps
-    intro.css           envelope → ribbon → garden gates opening
-    sections.css        invitation, reception, closing pages
-    responsive.css      scroll hint, small-phone & short-screen sizing, desktop "centred card" layout
-  js/
-    core.js             shared helpers (window.Invite), section visibility, reveal
-    fx.js               petals / confetti / sparkles canvas
-    motion.js           3D tilt + parallax
-    music.js            song.mp3 or the built-in piano piece
-    intro.js            the opening sequence
-    app.js              wires everything together
-    components/         countdown, carousel, venues, flipcard, emblems, ambient, scrollhint
-  img/                  pre-rendered flower and sky pictures (WebP)
-tools/                  source artwork + script that renders assets/img (not deployed)
+invite.html             page markup + duas (HTML template for /api/render)
+config.js               local/dev fallback only
+api/
+  render.js             HTML + OG tags from Supabase by ?key=
+  invite.js             JSON for one invite
+  og.jsx                dynamic 1200×630 share image
+lib/
+  supabase.js           Supabase client
+  mapInvite.js          DB row → INVITE_CONFIG
+supabase/schema.sql     table + seed
+assets/                 css, js, images
 ```
 
-Scripts are plain `<script defer>` files rather than ES modules, so the site also works when `index.html` is opened by double-click.
+There is no root `index.html` on purpose: Vercel would serve it instead of `/api/render`. Open `invite.html` locally for a quick preview with `config.js`.
 
-## Updating after a change
+## Updating after a CSS/JS change
 
-The CSS and JS links in `index.html` end in `?v=9`. After changing any CSS, JS or image, increase that number (to `?v=10` and so on). Otherwise visitors' browsers may keep showing the cached old files.
-
-## Changing the flower and sky artwork
-
-The pictures in `assets/img/` are generated from `tools/art.js`. After editing that file, run:
-
-```
-node tools/render-art.js
-```
-
-This needs Node 22 or newer and Edge or Chrome installed.
-
-## Why it's fast
-
-- The roughly 1,100 SVG flowers are pre-rendered into a few WebP pictures instead of being drawn live.
-- Animations only run in the section on screen. Sections further down aren't rendered until you scroll near them.
-- The 3D tilt only updates visible elements and stops completely when nothing is moving.
-- Effects animate only `transform` and `opacity`, with no blend modes or animated SVG filters.
-- The Arabic font is subset to just the letters used.
-- Low-end phones, data-saver mode and "reduce motion" automatically get a lighter version (`html.lite`).
+Bump the `?v=` query on asset links in `invite.html` so browsers fetch the new files.

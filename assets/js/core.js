@@ -1,10 +1,14 @@
 /*
   Core helpers shared by every component.
-  Plain scripts (not ES modules) so the site also works when index.html is opened by double-click.
+  Plain scripts (not ES modules) so the site also works when invite.html is opened by double-click.
   Everything hangs off one global: window.Invite
 */
 (function () {
   const I = (window.Invite = window.Invite || {});
+  if (!window.INVITE_CONFIG) {
+    console.error('INVITE_CONFIG missing — open via /?key=… on Vercel, or keep config.js for local use');
+    return;
+  }
   const cfg = (I.cfg = window.INVITE_CONFIG);
   I.components = I.components || {};
 

@@ -1,0 +1,9 @@
+{
+  "name": "wedding-invitation",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "@vercel/og": "^0.6.8"
+  }
+}

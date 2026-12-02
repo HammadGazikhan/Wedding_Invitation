@@ -1,6 +1,10 @@
 /* Wires all components together for the envelope invitation. */
 (function () {
   const I = window.Invite;
+  if (!window.INVITE_CONFIG || !I || !I.cfg) {
+    console.error('Invite config missing');
+    return;
+  }
 
   /* small illustrations on the event cards */
   const ART = {

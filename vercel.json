@@ -2,6 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/", "destination": "/api/render" }
+  ],
   "redirects": [
     { "source": "/envelope", "destination": "/", "permanent": true },
     { "source": "/envelope.html", "destination": "/", "permanent": true }
