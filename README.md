@@ -23,9 +23,22 @@ In the Vercel project → **Settings → Environment Variables**:
 | Name | Value |
 | --- | --- |
 | `SUPABASE_URL` | `https://YOUR_PROJECT.supabase.co` |
-| `SUPABASE_ANON_KEY` | your anon public key |
+| `SUPABASE_ANON_KEY` | anon / publishable key |
+| `SUPABASE_SERVICE_ROLE_KEY` | service_role / secret key (server only) |
+| `ADMIN_PASSWORD` | password for the Add invitation form |
 
 Redeploy after saving. Locally you can copy `.env.example` to `.env` for `vercel dev`.
+
+## Add invitation (no SQL)
+
+Open **`/admin.html`** on your live site (example: `https://thesheenmoments.vercel.app/admin.html`).
+
+1. Enter the admin password  
+2. Fill groom / bride / parents and the two dates  
+3. Tap **Save invitation**  
+4. Copy the guest link it shows (`/?key=...`)
+
+Venues default to the usual masjid and lawns; change them on the form only if needed.
 
 Install dependencies once: `npm install`.
 
@@ -39,9 +52,9 @@ Install dependencies once: `npm install`.
 
 ## Changing invitation details
 
-Edit rows in the Supabase `invitations` table (Table Editor or SQL). Do **not** put live couple data only in `config.js` — that file is a **local fallback** when you open `invite.html` without the API.
+Prefer **`/admin.html`** for non-technical edits. You can still edit rows in the Supabase Table Editor if needed.
 
-To add another wedding, insert a new row with a unique `key` (letters, numbers, hyphens), then share `/?key=that-key`.
+`config.js` is only a **local fallback** when you open `invite.html` without the API.
 
 ### Events JSON
 

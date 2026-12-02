@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Add invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;600&display=swap">
+<style>
+  :root{--blush:#f2dcdc;--plum:#5b4a5d;--mauve:#8a6f8c;--line:#e4d2d8;--ok:#2f6b4f;--err:#8b3a45}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--plum);
+    background:radial-gradient(1200px 600px at 50% 0%,#fff8f9,#f7eef1);padding:28px 16px 60px}
+  .wrap{max-width:720px;margin:0 auto}
+  h1{font-family:'Cormorant Garamond',serif;font-size:40px;margin:0 0 6px;font-weight:600}
+  .sub{color:var(--mauve);font-size:14px;margin:0 0 22px;line-height:1.5}
+  form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 40px -24px rgba(91,74,93,.5)}
+  fieldset{border:1px solid var(--line);border-radius:14px;margin:0 0 16px;padding:14px 14px 6px}
+  legend{padding:0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mauve)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mauve);margin-bottom:12px}
+  label.full{grid-column:1/-1}
+  input,textarea,select{font:inherit;color:var(--plum);border:1px solid var(--line);border-radius:10px;
+    padding:11px 12px;background:#fffdfd}
+  input:focus,textarea:focus,select:focus{outline:2px solid #d4a1aa;border-color:#d4a1aa}
+  textarea{min-height:70px;resize:vertical}
+  .hint{font-size:11px;color:#9a879c;margin-top:-6px;margin-bottom:12px}
+  .check{flex-direction:row;align-items:center;gap:10px;font-size:13px;color:var(--plum)}
+  .check input{width:18px;height:18px}
+  button{appearance:none;border:0;border-radius:999px;background:var(--plum);color:#fff;
+    font:inherit;font-weight:600;letter-spacing:.04em;padding:14px 22px;cursor:pointer;width:100%}
+  button:disabled{opacity:.55;cursor:wait}
+  .msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.45;display:none}
+  .msg.ok{display:block;background:#e8f5ee;color:var(--ok)}
+  .msg.err{display:block;background:#f8e8ea;color:var(--err)}
+  .msg a{color:inherit;font-weight:600}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Add invitation</h1>
+  <p class="sub">Fill the boxes and tap Save. Venues default to Kausar Baugh Masjid and Jehangir Baugh Lawns (same as the first invite).</p>
+
+  <form id="form">
+    <fieldset>
+      <legend>Admin password</legend>
+      <label class="full">Password
+        <input name="password" type="password" required autocomplete="current-password" placeholder="Ask the site owner for this">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Couple</legend>
+      <div class="grid">
+        <label>Groom name
+          <input name="groomName" required placeholder="Simraan">
+        </label>
+        <label>Bride name
+          <input name="brideName" required placeholder="Maryam">
+        </label>
+        <label>Groom mother
+          <input name="groomMother" placeholder="Shamim">
+        </label>
+        <label>Groom father
+          <input name="groomFather" required placeholder="Mohammad Yaseen Qureshi">
+        </label>
+        <label>Bride mother
+          <input name="brideMother" placeholder="Rukhsana">
+        </label>
+        <label>Bride father
+          <input name="brideFather" required placeholder="Faisal Hussain Shaikh">
+        </label>
+        <label>Host name (From)
+          <input name="fromName" placeholder="Usually the groom’s father">
+        </label>
+        <label>Invite link key
+          <input name="key" placeholder="auto from names, e.g. simraan-maryam">
+        </label>
+      </div>
+      <p class="hint">Leave “Invite link key” empty to create it automatically from the names. Use only letters, numbers, and hyphens.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Nikah</legend>
+      <div class="grid">
+        <label>Date
+          <input name="nikahDate" type="date" required>
+        </label>
+        <label>Time text
+          <input name="nikahTime" value="After Namaz-e-Maghrib">
+        </label>
+        <label class="full">Hijri date (optional)
+          <input name="nikahHijri" placeholder="18th Sha'ban 1448 Hijri">
+        </label>
+        <label class="full">Venue
+          <input name="nikahVenue" value="Kausar Baugh Masjid">
+        </label>
+        <label class="full">Address
+          <input name="nikahAddress" value="Kausar Baugh, Kondhwa, Pune 411048">
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Reception</legend>
+      <div class="grid">
+        <label>Date
+          <input name="receptionDate" type="date" required>
+        </label>
+        <label>Time text
+          <input name="receptionTime" value="Dinner at 7:30 PM onwards">
+        </label>
+        <label class="full">Hijri date (optional)
+          <input name="receptionHijri" placeholder="20th Sha'ban 1448 Hijri">
+        </label>
+        <label class="full">Venue
+          <input name="receptionVenue" value="Jehangir Baugh Lawns">
+        </label>
+        <label class="full">Address
+          <input name="receptionAddress" value="Opp. Kaka Halwai, Fatima Nagar, Wanowrie, Pune 411013">
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Optional text</legend>
+      <label class="full">Invitation line
+        <textarea name="invitationLine">We kindly request the honour of your presence at the Wedding Ceremony of their beloved son</textarea>
+      </label>
+      <label class="full">Tagline
+        <input name="tagline" value="Celebrating Love and Happiness">
+      </label>
+      <label class="check"><input name="musicSoftSong" type="checkbox" checked> Play soft built-in music</label>
+    </fieldset>
+
+    <button type="submit" id="btn">Save invitation</button>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+</div>
+
+<script>
+const form = document.getElementById('form');
+const btn = document.getElementById('btn');
+const msg = document.getElementById('msg');
+
+function show(type, html) {
+  msg.className = 'msg ' + type;
+  msg.innerHTML = html;
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  btn.disabled = true;
+  show('ok', 'Saving…');
+  const fd = new FormData(form);
+  const body = Object.fromEntries(fd.entries());
+  body.musicSoftSong = fd.get('musicSoftSong') === 'on';
+  try {
+    const res = await fetch('/api/admin/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+    show('ok', `Saved <strong>${data.couple}</strong>. Guest link:<br><a href="${data.url}" target="_blank" rel="noopener">${data.url}</a>`);
+  } catch (err) {
+    show('err', err.message || 'Something went wrong');
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
