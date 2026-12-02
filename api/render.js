@@ -85,6 +85,19 @@ function injectInvite(html, cfg, meta, key) {
     /<meta property="og:image" content="[^"]*">/,
     `<meta property="og:image" content="${escAttr(meta.imageUrl)}">`
   );
+  // WhatsApp / Facebook prefer an explicit secure image URL
+  if (out.includes('og:image:secure_url')) {
+    out = escapeReplace(
+      out,
+      /<meta property="og:image:secure_url" content="[^"]*">/,
+      `<meta property="og:image:secure_url" content="${escAttr(meta.imageUrl)}">`
+    );
+  } else {
+    out = out.replace(
+      `<meta property="og:image" content="${escAttr(meta.imageUrl)}">`,
+      `<meta property="og:image" content="${escAttr(meta.imageUrl)}">\n<meta property="og:image:secure_url" content="${escAttr(meta.imageUrl)}">`
+    );
+  }
   out = escapeReplace(
     out,
     /<meta property="og:image:alt" content="[^"]*">/,
